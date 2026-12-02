@@ -1,0 +1,61 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Di chuyển DIV bằng bàn phím</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      overflow: hidden;
+      background-color: #f0f0f0;
+    }
+
+    #box {
+      width: 100px;
+      height: 100px;
+      background-color: dodgerblue;
+      position: absolute;
+      top: 100px;
+      left: 100px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: white;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="box">Di chuyển tôi!</div>
+
+  <script>
+    const box = document.getElementById("box");
+
+    let positionY = 100;
+    const speed = 10;
+
+    // Lắng nghe sự kiện nhấn phím
+    document.addEventListener("keydown", function(event) {
+
+      if (event.key === "ArrowUp") {
+        // Di chuyển lên trên
+        positionY -= speed;
+      }
+
+      else if (event.key === "ArrowDown") {
+        // Di chuyển xuống dưới
+        positionY += speed;
+      }
+
+      // Cập nhật vị trí DIV
+      box.style.top = positionY + "px";
+
+    });
+  </script>
+
+</body>
+</html>

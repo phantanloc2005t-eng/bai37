@@ -1,0 +1,30 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Tính tổng mảng</title>
+</head>
+<body>
+  <h2>Tính tổng các phần tử trong mảng</h2>
+
+  <p id="result"></p>
+
+  <script>
+    // Khai báo mảng
+    const numbers = [1, 5, 10, 2];
+
+    // Khởi tạo biến tổng
+    let sum = 0;
+
+    // Tính tổng các phần tử
+    for (let i = 0; i < numbers.length; i++) {
+      sum += numbers[i];
+    }
+
+    // Hiển thị kết quả
+    document.getElementById("result").textContent =
+      "Tổng các phần tử là: " + sum;
+  </script>
+</body>
+</html>

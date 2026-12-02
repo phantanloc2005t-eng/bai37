@@ -1,0 +1,27 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Bảng cửu chương</title>
+</head>
+<body>
+  <h2>Bảng cửu chương 9</h2>
+
+  <div id="result"></div>
+
+  <script>
+    // Khai báo số cần tính
+    const number = 9;
+
+    // Lấy phần tử div
+    const result = document.getElementById("result");
+
+    // Tạo bảng cửu chương
+    for (let i = 1; i <= 10; i++) {
+      result.innerHTML +=
+        number + " x " + i + " = " + (number * i) + "<br>";
+    }
+  </script>
+</body>
+</html>

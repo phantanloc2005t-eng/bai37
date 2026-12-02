@@ -1,0 +1,81 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Parallax Effect</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+    }
+
+    /* Phần ảnh nền */
+    .parallax {
+      height: 400px;
+      background-image: url(
+        "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee"
+      );
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: white;
+      font-size: 35px;
+      font-weight: bold;
+    }
+
+    /* Nội dung trang */
+    .content {
+      height: 800px;
+      padding: 50px;
+      background-color: white;
+      text-align: center;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="parallax" id="parallax">
+    Parallax Effect
+  </div>
+
+  <div class="content">
+    <h2>Nội dung trang web</h2>
+    <p>
+      Hãy cuộn trang lên xuống để quan sát
+      hiệu ứng thị sai của ảnh nền.
+    </p>
+  </div>
+
+  <script>
+    const parallax = document.getElementById("parallax");
+
+    // Lắng nghe sự kiện cuộn trang
+    window.addEventListener("scroll", function() {
+
+      // Lấy vị trí cuộn hiện tại
+      const scrollPosition = window.scrollY;
+
+      // Điều chỉnh tốc độ di chuyển ảnh nền
+      const speed = 0.5;
+
+      // Thay đổi vị trí ảnh nền
+      parallax.style.backgroundPositionY =
+        (scrollPosition * speed) + "px";
+
+    });
+  </script>
+
+</body>
+</html>

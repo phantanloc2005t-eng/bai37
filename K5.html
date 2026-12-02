@@ -1,0 +1,71 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Kéo thả phần tử DIV</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      overflow: hidden;
+      background-color: #f0f0f0;
+    }
+
+    #box {
+      width: 120px;
+      height: 120px;
+      background-color: dodgerblue;
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: absolute;
+      left: 100px;
+      top: 100px;
+      cursor: grab;
+      user-select: none;
+      border-radius: 10px;
+    }
+
+    #box:active {
+      cursor: grabbing;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="box">Kéo tôi!</div>
+
+  <script>
+    const box = document.getElementById("box");
+
+    let isDragging = false;
+    let offsetX = 0;
+    let offsetY = 0;
+
+    // Khi nhấn chuột vào DIV
+    box.addEventListener("mousedown", function(e) {
+      isDragging = true;
+
+      offsetX = e.clientX - box.offsetLeft;
+      offsetY = e.clientY - box.offsetTop;
+    });
+
+    // Khi di chuyển chuột
+    document.addEventListener("mousemove", function(e) {
+      if (isDragging) {
+        box.style.left = (e.clientX - offsetX) + "px";
+        box.style.top = (e.clientY - offsetY) + "px";
+      }
+    });
+
+    // Khi thả chuột
+    document.addEventListener("mouseup", function() {
+      isDragging = false;
+    });
+  </script>
+
+</body>
+</html>

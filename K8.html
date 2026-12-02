@@ -1,0 +1,83 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Tính chỉ số BMI</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 30px;
+    }
+
+    input, button {
+      padding: 10px;
+      margin: 8px 0;
+    }
+
+    #result {
+      margin-top: 20px;
+      font-size: 18px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h2>Tính chỉ số BMI</h2>
+
+  <label>Cân nặng (kg):</label><br>
+  <input type="number" id="weight" placeholder="Nhập cân nặng"><br>
+
+  <label>Chiều cao (m):</label><br>
+  <input type="number" id="height" step="0.01" placeholder="Nhập chiều cao"><br>
+
+  <button onclick="calculateBMI()">Tính BMI</button>
+
+  <div id="result"></div>
+
+  <script>
+    function calculateBMI() {
+
+      // Lấy dữ liệu từ input
+      const weight = Number(document.getElementById("weight").value);
+      const height = Number(document.getElementById("height").value);
+
+      const result = document.getElementById("result");
+
+      // Kiểm tra dữ liệu đầu vào
+      if (weight <= 0 || height <= 0 ||
+          document.getElementById("weight").value === "" ||
+          document.getElementById("height").value === "") {
+
+        result.textContent = "Vui lòng nhập cân nặng và chiều cao hợp lệ!";
+        return;
+      }
+
+      // Tính BMI
+      const bmi = weight / (height * height);
+
+      // Phân loại BMI
+      let classification;
+
+      if (bmi < 18.5) {
+        classification = "Thiếu cân";
+      }
+      else if (bmi < 25) {
+        classification = "Bình thường";
+      }
+      else {
+        classification = "Thừa cân";
+      }
+
+      // Hiển thị kết quả
+      result.innerHTML =
+        "Chỉ số BMI: " + bmi.toFixed(2) +
+        "<br>Phân loại: " + classification;
+    }
+  </script>
+
+</body>
+</html>

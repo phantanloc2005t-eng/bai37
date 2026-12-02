@@ -1,0 +1,98 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Phân trang danh sách</title>
+
+  <style>
+    .pagination button {
+      margin: 5px;
+      padding: 8px 12px;
+      cursor: pointer;
+    }
+
+    .pagination button.active {
+      background-color: blue;
+      color: white;
+    }
+
+    li {
+      padding: 5px;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Danh sách 50 mục</h2>
+
+  <ul id="list"></ul>
+
+  <div id="pagination" class="pagination"></div>
+
+  <script>
+    // Tạo danh sách 50 mục
+    const items = [];
+
+    for (let i = 1; i <= 50; i++) {
+      items.push("Mục " + i);
+    }
+
+    const itemsPerPage = 10;
+    let currentPage = 1;
+
+    // Hàm hiển thị danh sách
+    function displayItems(page) {
+      const list = document.getElementById("list");
+
+      list.innerHTML = "";
+
+      // Tính vị trí bắt đầu và kết thúc
+      const start = (page - 1) * itemsPerPage;
+      const end = start + itemsPerPage;
+
+      // Lấy 10 mục của trang hiện tại
+      const currentItems = items.slice(start, end);
+
+      currentItems.forEach(item => {
+        const li = document.createElement("li");
+        li.textContent = item;
+        list.appendChild(li);
+      });
+
+      currentPage = page;
+
+      displayPagination();
+    }
+
+    // Hàm tạo nút phân trang
+    function displayPagination() {
+      const pagination = document.getElementById("pagination");
+
+      pagination.innerHTML = "";
+
+      const totalPages = Math.ceil(items.length / itemsPerPage);
+
+      for (let i = 1; i <= totalPages; i++) {
+        const button = document.createElement("button");
+
+        button.textContent = i;
+
+        if (i === currentPage) {
+          button.classList.add("active");
+        }
+
+        button.addEventListener("click", () => {
+          displayItems(i);
+        });
+
+        pagination.appendChild(button);
+      }
+    }
+
+    // Hiển thị trang đầu tiên
+    displayItems(1);
+  </script>
+
+</body>
+</html>
